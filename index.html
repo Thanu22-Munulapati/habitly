@@ -1,181 +1,606 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habitly - CodGen</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#0B1F3A;
-  --teal:#14B8A6;
-  --bg:#F8FAFC;
-  --white:#ffffff;
-  --text:#334155;
-}
-*{margin:0; padding:0; box-sizing:border-box;}
-body{font-family:'Inter', system-ui, sans-serif; background:var(--bg); color:var(--text);}
-header{
-  background:var(--navy); color:white;
-  padding:24px; display:flex; justify-content:space-between; align-items:center;
-}
-header h1{font-size:24px;}
-header p{opacity:0.8; font-size:14px;}
-main{max-width:1280px; margin:0 auto; padding:24px;}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
-  gap:16px; margin-bottom:24px;
-}
-.stat-card{
-  background:var(--white); padding:24px; border-radius:12px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.06); text-align:center;
-}
-.stat-card h3{font-size:28px; color:var(--navy);}
-.stat-card p{color:#64748b; margin-top:8px;}
-.habits{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
-  gap:16px;
-}
-.card{
-  background:var(--white); padding:24px; border-radius:12px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.06);
-}
-.card:hover{transform:translateY(-4px); box-shadow:0 8px 20px rgba(0,0,0,0.1);}
-.card .emoji{font-size:32px;}
-.card h2{font-size:18px; color:var(--navy); margin:16px 0 8px;}
-.card .streak{color:var(--teal); font-weight:600; font-size:14px;}
-.card button{
-  margin-top:16px; width:100%; padding:12px;
-  background:var(--teal); color:white; border:none;
-  border-radius:8px; font-weight:600; cursor:pointer;
-}
-.card button:hover{background:#0d9488;}
-.card button.done-btn{background:#94A3B8;}
-.card .delete-btn{background:#FEE2E2 !important; color:#DC2626 !important; margin-top:8px;}
-.quote-box{
-  background:white; padding:16px 24px; border-radius:12px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.06); margin-bottom:24px;
-  text-align:center; font-style:italic;
-}
-.add-box{
-  background:white; padding:20px; border-radius:12px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.06); margin-bottom:24px;
-  display:flex; gap:10px; flex-wrap:wrap;
-}
-.add-box input, .add-box select{padding:12px; border:1px solid #E2E8F0; border-radius:8px; flex:1;}
-.add-box button{padding:12px 20px; background:var(--navy); color:white; border:none; border-radius:8px; font-weight:600; cursor:pointer;}
-footer{text-align:center; padding:24px; color:#64748b; margin-top:24px;}
-@media (max-width:768px){ .stats, .habits{grid-template-columns:repeat(2, 1fr);} }
-@media (max-width:360px){
-  header{flex-direction:column; gap:8px; text-align:center;}
-  main{padding:16px;}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habitly - CodGen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --teal: #14B8A6;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --text: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 24px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 { font-size: 26px; }
+    header p { font-size: 14px; opacity: .85; }
+
+    main {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .quote-box, .stat-card, .chart-box, .add-box, .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
+    }
+
+    .quote-box {
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card { padding: 22px; text-align: center; }
+    .stat-card h2 { color: var(--navy); font-size: 26px; }
+    .stat-card p { color: var(--muted); margin-top: 6px; font-size: 14px; }
+
+    .chart-box { padding: 22px; margin-bottom: 24px; }
+    .section-title, .chart-box h2 { color: var(--navy); margin-bottom: 16px; font-size: 20px; }
+
+    .chart {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .chart-day {
+      min-width: 0;
+      height: 158px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chart-day strong { color: var(--navy); }
+    .bar-area {
+      height: 112px;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bar {
+      width: min(42px, 70%);
+      min-height: 3px;
+      background: var(--teal);
+      border-radius: 7px 7px 0 0;
+      transition: height .25s ease;
+    }
+
+    .add-box {
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .add-box input, .add-box select {
+      min-width: 120px;
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s ease, transform .2s ease, background .2s ease;
+    }
+
+    button:hover { opacity: .88; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(20, 184, 166, .35);
+      outline-offset: 2px;
+    }
+
+    .add-btn { background: var(--navy); color: var(--white); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn.active { background: var(--navy); color: var(--white); }
+
+    .habits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+    }
+
+    .card .emoji { font-size: 30px; }
+    .card h3 { color: var(--navy); font-size: 19px; margin: 10px 0 6px; }
+    .card h3.completed { text-decoration: line-through; opacity: .65; }
+    .streak { color: var(--teal); font-size: 14px; font-weight: 600; }
+    .previous-streak { color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+    .complete-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--teal);
+      color: var(--white);
+    }
+
+    .complete-btn.done-btn { background: #94A3B8; }
+    .delete-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 30px;
+      background: var(--white);
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 767px) {
+      main { padding: 18px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .habits { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      header { flex-direction: column; text-align: center; }
+      .stats { grid-template-columns: 1fr; }
+      .chart { gap: 5px; }
+      .chart-day { font-size: 10px; }
+      .chart-box { padding: 16px 10px; }
+      .add-box input { flex-basis: 100%; }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <h1>🌱 Habitly</h1>
+    <p id="todayDate"></p>
+  </header>
 
-<header>
-  <h1>🌱 Habitly</h1>
-  <p id="todayDate">Friday, 6 November</p>
-</header>
+  <main>
+    <section class="quote-box" aria-label="Daily quote">
+      <p id="quote">Small steps every day make a big difference!</p>
+    </section>
 
-<main>
-  <div class="quote-box"><p id="quote">Loading daily quote...</p></div>
+    <section class="stats" aria-label="Habit summary">
+      <article class="stat-card">
+        <h2 id="doneToday">0/0</h2>
+        <p>Done today</p>
+      </article>
+      <article class="stat-card">
+        <h2 id="bestStreak">0 days</h2>
+        <p>Best current streak</p>
+      </article>
+      <article class="stat-card">
+        <h2 id="weekPercent">0%</h2>
+        <p>This week</p>
+      </article>
+    </section>
 
-  <section class="stats">
-    <div class="stat-card"><h3 id="doneToday">Done today 0/0</h3><p>Keep going!</p></div>
-    <div class="stat-card"><h3 id="bestStreak">Best streak 0 days</h3><p>Amazing consistency</p></div>
-    <div class="stat-card"><h3 id="weekPercent">This week 0%</h3><p>Almost there</p></div>
-  </section>
+    <section class="chart-box" aria-label="Weekly progress chart">
+      <h2>📊 Weekly Progress</h2>
+      <div class="chart" id="weeklyChart"></div>
+    </section>
 
-  <div class="add-box">
-    <select id="habitEmoji">
-  <option>🏃</option><option>💧</option><option>📖</option>
-  <option>🧘</option><option>🧘‍♀️</option><option>🪷</option>
-  <option>💻</option><option>🎯</option><option>🥗</option>
-  <option>🏋️</option><option>😴</option><option>🎵</option>
-</select>
-    <input id="habitInput" placeholder="New habit... e.g. Yoga">
-    <button onclick="addHabit()">+ Add Habit</button>
-  </div>
+    <section class="add-box" aria-label="Add a habit">
+      <select id="habitEmoji" aria-label="Choose a habit emoji">
+        <option>🏃</option><option>💧</option><option>📖</option>
+        <option>🧘</option><option>🪷</option><option>💻</option>
+        <option>🎯</option><option>🥗</option><option>🏋️</option>
+        <option>😴</option><option>🎵</option>
+      </select>
+      <input id="habitInput" type="text" placeholder="New habit... e.g. Yoga" aria-label="New habit name">
+      <button class="add-btn" id="addButton" type="button">+ Add Habit</button>
+    </section>
 
-  <section class="habits" id="habitList"></section>
-</main>
+    <h2 class="section-title">My Habits</h2>
+    <section class="filters" aria-label="Filter habits">
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" type="button" data-filter="done" aria-pressed="false">Done Today</button>
+      <button class="filter-btn" type="button" data-filter="pending" aria-pressed="false">Pending</button>
+    </section>
 
-<footer><p>Built with the CodGen Frontend Internship | codgen.in</p></footer>
+    <section class="habits" id="habitList" aria-live="polite"></section>
+  </main>
 
-<script>
-// 1. DEFAULT DATA - first time kosam
-let defaultHabits = [
-  {emoji:"🏃", name:"Morning Walk", streak:7, done:true},
-  {emoji:"💧", name:"Drink Water", streak:12, done:true},
-  {emoji:"📖", name:"Read 20 mins", streak:5, done:true},
-  {emoji:"🧘", name:"Meditation", streak:9, done:false},
-  {emoji:"💻", name:"Code Practice", streak:4, done:false},
-];
+  <footer>
+    <p>Built with the CodGen Frontend Internship | codgen.in</p>
+  </footer>
 
-// 2. LOCALSTORAGE - data save / load
-let habits = JSON.parse(localStorage.getItem("habitly_habits")) || defaultHabits;
+  <script>
+    const STORAGE_KEY = "habitly_habits";
 
-function save(){ localStorage.setItem("habitly_habits", JSON.stringify(habits)); }
+    const defaultHabits = [
+      { emoji: "🏃", name: "Morning Walk", streak: 7, done: true },
+      { emoji: "💧", name: "Drink Water", streak: 12, done: true },
+      { emoji: "📖", name: "Read 20 mins", streak: 5, done: true },
+      { emoji: "🧘", name: "Meditation", streak: 9, done: false },
+      { emoji: "💻", name: "Code Practice", streak: 4, done: false }
+    ];
 
-// 3. RENDER - habits ni screen meedha chupinchadam
-function render(){
-  let list = document.getElementById("habitList");
-  list.innerHTML = "";
-  habits.forEach((h, i)=>{
-    list.innerHTML += `
-    <article class="card">
-      <div class="emoji">${h.emoji}</div>
-      <h2 style="${h.done ? 'text-decoration:line-through; opacity:0.6' : ''}">${h.name}</h2>
-      <p class="streak">🔥 ${h.streak} days streak</p>
-      <button class="${h.done ? 'done-btn' : ''}" onclick="toggleHabit(${i})">${h.done ? '✅ Completed' : 'Complete'}</button>
-      <button class="delete-btn" onclick="deleteHabit(${i})">Delete</button>
-    </article>`;
-  });
-  // Stats update
-  let doneCount = habits.filter(h=>h.done).length;
-  let best = habits.length ? Math.max(...habits.map(h=>h.streak)) : 0;
-  let percent = habits.length ? Math.round((doneCount/habits.length)*100) : 0;
-  document.getElementById("doneToday").innerText = `Done today ${doneCount}/${habits.length}`;
-  document.getElementById("bestStreak").innerText = `Best streak ${best} days`;
-  document.getElementById("weekPercent").innerText = `This week ${percent}%`;
-}
+    function dateKey(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
 
-// 4. ADD HABIT
-function addHabit(){
-  let input = document.getElementById("habitInput");
-  let emoji = document.getElementById("habitEmoji").value;
-  if(!input.value.trim()){ alert("Please enter habit name"); return; }
-  habits.push({emoji:emoji, name:input.value.trim(), streak:0, done:false});
-  input.value=""; save(); render();
-}
+    function addDays(date, amount) {
+      const result = new Date(date);
+      result.setDate(result.getDate() + amount);
+      return result;
+    }
 
-// 5. COMPLETE / UNDO
-function toggleHabit(i){
-  habits[i].done = !habits[i].done;
-  if(habits[i].done) habits[i].streak++;
-  else if(habits[i].streak>0) habits[i].streak--;
-  save(); render();
-}
+    function loadHabits() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
 
-// 6. DELETE
-function deleteHabit(i){
-  if(confirm("Delete this habit?")){ habits.splice(i,1); save(); render(); }
-}
+        if (!Array.isArray(saved)) {
+          return defaultHabits.map((habit, index) => ({
+            id: `habit-${index + 1}`,
+            emoji: habit.emoji,
+            name: habit.name,
+            completedDates: habit.done ? [dateKey(new Date())] : [],
+            legacyStreak: habit.streak || 0
+          }));
+        }
 
-// 7. DAILY QUOTE API
-fetch("https://dummyjson.com/quotes/random")
-.then(r=>r.json())
-.then(d=>{ document.getElementById("quote").innerText = `"${d.quote}" - ${d.author}`; })
-.catch(()=>{ document.getElementById("quote").innerText = `"Small steps every day." - Habitly`; });
+        return saved.map((habit, index) => {
+          const completedDates = Array.isArray(habit.completedDates)
+            ? [...new Set(habit.completedDates)]
+            : [];
 
-// Date
-document.getElementById("todayDate").innerText = new Date().toDateString();
+          // Week 2 stored a boolean "done", not a completion date.
+          // Preserve today's done status when migrating old saved data.
+          if (habit.done === true && !completedDates.includes(dateKey(new Date()))) {
+            completedDates.push(dateKey(new Date()));
+          }
 
-render();
-</script>
+          return {
+            id: habit.id || `migrated-${index}-${Date.now()}`,
+            emoji: habit.emoji || "⭐",
+            name: habit.name || "New habit",
+            completedDates,
+            // Keep the old number so it is not discarded, but do not
+            // treat it as date-verified history.
+            legacyStreak: Number(habit.legacyStreak ?? habit.streak ?? 0)
+          };
+        });
+      } catch (error) {
+        return defaultHabits.map((habit, index) => ({
+          id: `habit-${index + 1}`,
+          emoji: habit.emoji,
+          name: habit.name,
+          completedDates: habit.done ? [dateKey(new Date())] : [],
+          legacyStreak: habit.streak || 0
+        }));
+      }
+    }
+
+    let habits = loadHabits();
+    let currentFilter = "all";
+
+    function saveHabits() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+    }
+
+    function isDoneToday(habit) {
+      return habit.completedDates.includes(dateKey(new Date()));
+    }
+
+    // Count consecutive completed dates, starting today or yesterday.
+    function calculateStreak(completedDates) {
+      const dateSet = new Set(completedDates);
+      const today = new Date();
+      let cursor = dateSet.has(dateKey(today)) ? today : addDays(today, -1);
+      let streak = 0;
+
+      while (dateSet.has(dateKey(cursor))) {
+        streak += 1;
+        cursor = addDays(cursor, -1);
+      }
+      return streak;
+    }
+
+    function calculateBestCurrentStreak() {
+      if (habits.length === 0) return 0;
+      return Math.max(...habits.map(habit => calculateStreak(habit.completedDates)));
+    }
+
+    function addHabit() {
+      const input = document.getElementById("habitInput");
+      const name = input.value.trim();
+
+      if (!name) {
+        alert("Please enter a habit name.");
+        input.focus();
+        return;
+      }
+
+      habits.push({
+        id: `habit-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        emoji: document.getElementById("habitEmoji").value,
+        name,
+        completedDates: [],
+        legacyStreak: 0
+      });
+
+      input.value = "";
+      saveHabits();
+      render();
+      input.focus();
+    }
+
+    function toggleHabit(id) {
+      const habit = habits.find(item => item.id === id);
+      if (!habit) return;
+
+      const today = dateKey(new Date());
+
+      if (habit.completedDates.includes(today)) {
+        habit.completedDates = habit.completedDates.filter(date => date !== today);
+      } else {
+        habit.completedDates.push(today);
+      }
+
+      saveHabits();
+      render();
+    }
+
+    function deleteHabit(id) {
+      if (!confirm("Delete this habit?")) return;
+      habits = habits.filter(item => item.id !== id);
+      saveHabits();
+      render();
+    }
+
+    function renderHabits() {
+      const list = document.getElementById("habitList");
+
+      const visibleHabits = habits.filter(habit => {
+        if (currentFilter === "done") return isDoneToday(habit);
+        if (currentFilter === "pending") return !isDoneToday(habit);
+        return true;
+      });
+
+      list.innerHTML = "";
+
+      if (visibleHabits.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = habits.length === 0
+          ? "No habits yet. Add your first habit above!"
+          : "No habits match this filter.";
+        list.appendChild(empty);
+        return;
+      }
+
+      visibleHabits.forEach(habit => {
+        const done = isDoneToday(habit);
+        const streak = calculateStreak(habit.completedDates);
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const emoji = document.createElement("div");
+        emoji.className = "emoji";
+        emoji.textContent = habit.emoji;
+
+        const title = document.createElement("h3");
+        title.textContent = habit.name;
+        if (done) title.classList.add("completed");
+
+        const streakText = document.createElement("p");
+        streakText.className = "streak";
+        streakText.textContent = `🔥 ${streak} day${streak === 1 ? "" : "s"} streak`;
+
+        card.append(emoji, title, streakText);
+
+        if (habit.legacyStreak > 0 && habit.completedDates.length <= 1) {
+          const previous = document.createElement("p");
+          previous.className = "previous-streak";
+          previous.textContent = `Previously saved streak: ${habit.legacyStreak} days`;
+          card.appendChild(previous);
+        }
+
+        const completeButton = document.createElement("button");
+        completeButton.type = "button";
+        completeButton.className = `complete-btn${done ? " done-btn" : ""}`;
+        completeButton.textContent = done ? "✓ Completed today (Undo)" : "Complete";
+        completeButton.addEventListener("click", () => toggleHabit(habit.id));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteHabit(habit.id));
+
+        card.append(completeButton, deleteButton);
+        list.appendChild(card);
+      });
+    }
+
+    function dailyCompletionPercentage(date) {
+      if (habits.length === 0) return 0;
+
+      const key = dateKey(date);
+      const completed = habits.filter(habit => habit.completedDates.includes(key)).length;
+      return Math.round((completed / habits.length) * 100);
+    }
+
+    function renderChart() {
+      const chart = document.getElementById("weeklyChart");
+      chart.innerHTML = "";
+
+      const dailyPercentages = [];
+
+      for (let offset = 6; offset >= 0; offset--) {
+        const date = addDays(new Date(), -offset);
+        const percentage = dailyCompletionPercentage(date);
+        dailyPercentages.push(percentage);
+
+        const day = document.createElement("div");
+        day.className = "chart-day";
+
+        const value = document.createElement("strong");
+        value.textContent = `${percentage}%`;
+
+        const barArea = document.createElement("div");
+        barArea.className = "bar-area";
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = `${percentage}%`;
+        bar.title = `${percentage}% completed`;
+
+        const label = document.createElement("span");
+        label.textContent = date.toLocaleDateString("en-US", { weekday: "short" });
+
+        barArea.appendChild(bar);
+        day.append(value, barArea, label);
+        chart.appendChild(day);
+      }
+
+      const weeklyAverage = dailyPercentages.length
+        ? Math.round(dailyPercentages.reduce((sum, value) => sum + value, 0) / dailyPercentages.length)
+        : 0;
+
+      document.getElementById("weekPercent").textContent = `${weeklyAverage}%`;
+    }
+
+    function renderStats() {
+      const completedToday = habits.filter(isDoneToday).length;
+      document.getElementById("doneToday").textContent = `${completedToday}/${habits.length}`;
+      document.getElementById("bestStreak").textContent = `${calculateBestCurrentStreak()} days`;
+    }
+
+    function render() {
+      renderHabits();
+      renderStats();
+      renderChart();
+    }
+
+    document.getElementById("addButton").addEventListener("click", addHabit);
+
+    document.getElementById("habitInput").addEventListener("keydown", event => {
+      if (event.key === "Enter") addHabit();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+
+        document.querySelectorAll(".filter-btn").forEach(filterButton => {
+          const active = filterButton.dataset.filter === currentFilter;
+          filterButton.classList.toggle("active", active);
+          filterButton.setAttribute("aria-pressed", String(active));
+        });
+
+        renderHabits();
+      });
+    });
+
+    document.getElementById("todayDate").textContent =
+      new Date().toLocaleDateString("en-US", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+
+    fetch("https://dummyjson.com/quotes/random")
+      .then(response => {
+        if (!response.ok) throw new Error("Quote request failed");
+        return response.json();
+      })
+      .then(data => {
+        document.getElementById("quote").textContent =
+          `"${data.quote}" - ${data.author}`;
+      })
+      .catch(() => {
+        document.getElementById("quote").textContent =
+          '"Small steps every day make a big difference." - Habitly';
+      });
+
+    saveHabits();
+    render();
+  </script>
 </body>
 </html>
